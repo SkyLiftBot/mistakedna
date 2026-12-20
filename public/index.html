@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf9ff" />
+    <title>MistakeDNA — Find your learning patterns</title>
+    <meta
+      name="description"
+      content="Explore patterns in your math mistakes with a quick diagnostic, paired checks and focused practice."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <button class="brand" onclick="home()" aria-label="MistakeDNA home">
+          <svg
+            viewBox="0 0 40 40"
+            width="40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          >
+            <g transform="rotate(38 20 20)">
+              <path d="M10 3C10 22 30 18 30 37M30 3C30 22 10 18 10 37" />
+              <path
+                d="M11 7H29M15 13H25M14 27H26M11 33H29"
+                stroke-width="2.5"
+              />
+            </g></svg
+          >Mistake<span>DNA</span>
+        </button>
+        <nav>
+          <button onclick="how()">How it works</button
+          ><button onclick="records()">My progress</button
+          ><button class="outline" onclick="begin()">
+            Start challenge <i>→</i>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <dialog id="modal"></dialog>
+    <footer class="wrap">
+      <small>© 2026 MistakeDNA</small
+      ><button onclick="privacy()">Privacy & data</button>
+    </footer>
+    <noscript>Enable JavaScript to start your assessment.</noscript>
+    <script src="engine.js"></script>
+    <script src="art.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
