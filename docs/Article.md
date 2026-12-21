@@ -3,6 +3,8 @@
 **Category: #social-good**
 
 Live app: https://main.d38w897agzfz9r.amplifyapp.com
+Code: https://github.com/SkyLiftBot/mistakedna
+Demo video: [VIDEO_LINK — insert the uploaded demo video URL before publishing]
 
 You don't need to study harder. You need to know why you're wrong.
 
@@ -18,6 +20,18 @@ because I did not know which one thing was costing me marks.
 That experience is the product. A student who loses marks usually gets a
 score and a chapter to redo. What they rarely get is a tested answer to a
 smaller question: is there one repeated step behind these mistakes?
+
+## The aha moment
+
+The aha was embarrassingly simple: my wrong answers were not twelve
+separate failures. They were one failure wearing twelve costumes. Once
+the terminology barrier was named, the fix was small and specific — and
+it worked fast, because it was aimed at the actual step that was
+breaking. That changed how I think about "weak at a subject": often the
+student is not weak at the subject at all. They are tripping on one
+repeated step, and nobody has isolated it. MistakeDNA exists to isolate
+it, then prove the isolation was right before asking the student to
+practise anything.
 
 ## What MistakeDNA does
 
@@ -81,18 +95,62 @@ test drives the full flow, and a packaging script builds a portable
 single-file HTML and the deploy zip from the exact public assets, so what
 is tested is what ships.
 
-I used the Amplify skill from the AWS Agent Toolkit during the build and
-deployed to AWS Amplify Hosting with a manual zip deploy of the static
-files. There is no database, authentication, or compute, so the app runs
-inside the Amplify free tier and costs effectively $0 at this scale. If a
+I installed the Amplify skill from the AWS Agent Toolkit and used its
+guidance to review the deployment:
+
+```bash
+aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1
+#   Installed aws-amplify (v3) to Claude Code — ~/.claude/skills.
+aws agent-toolkit list-installed-skills --region us-east-1
+```
+
+Following the skill's checks, I confirmed the project needs no backend:
+there is no `amplify.jsonc` or backend folder, progress stays in the
+browser, and a scan of the deployed files found no secrets. I deployed
+to AWS Amplify Hosting with a manual zip deploy of the static files. If a
 classroom trial justifies growth, the roadmap is Amplify Auth and Data for
 cross-device progress, and Amazon Bedrock only for classifying free-form
 working that the rule engine cannot trace.
 
+## A tip that helped
+
+The resource that helped most was the Amplify skill itself, specifically
+its guardrails: verify before deploying, never ship secrets in client
+files, and treat production changes as decisions that need an explicit
+yes. My practical tip for anyone building a diagnostic like this: put
+the explanation in the data, not in a model. Because every wrong option
+carries a trace of the step that produces it, the diagnosis is
+inspectable, testable, and free to run — and when the evidence is weak,
+the app can honestly say so instead of guessing.
+
+## What I learned, and what I would do differently
+
+I learned that the hard part is not generating questions; it is
+designing wrong answers that mean something. A distractor that matches
+a specific broken step turns a quiz into an instrument. I also learned
+to distrust my own first label: the pattern check exists because my
+initial diagnosis of myself was wrong for weeks.
+
+What I would do differently: start with real students earlier. The
+engine, traces, and tests are solid, but the four skills and the sample
+exam are still my construction. A small classroom trial — even twenty
+students, before and after — would tell me which traces actually fire
+in the wild and which skills matter most, and that evidence is worth
+more than another feature. That trial is the next step after this
+submission.
+
+## Running cost
+
+There is no database, authentication, or compute. The app is static
+files on AWS Amplify Hosting inside the free tier, so the running cost
+at this scale is effectively **$0 per month**. The only future costs
+would come from optional roadmap items (Amplify Auth/Data, Bedrock),
+which are not enabled.
+
 ## Why social good
 
 Private tutoring is, in large part, paying someone to find your repeated
-mistake. Students who cannot pay get a score and a instruction to revise
+mistake. Students who cannot pay get a score and an instruction to revise
 harder — which, as I learned, can mean revising the wrong thing for
 weeks. A free diagnostic that names the step, tests the explanation, and
 measures the retest is a small, concrete piece of that tutoring, available
