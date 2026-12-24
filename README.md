@@ -96,3 +96,22 @@ each added only where the rule engine demonstrably falls short.
 
 #social-good — a free, no-sign-up diagnostic for students who cannot pay
 for tutoring to find out *why* they are losing marks.
+
+## Creator Studio (prototype expansion)
+
+One home for every teacher instead of each creator building their own
+platform. A creator uploads one video; the planned pipeline cuts silences
+and dead air, adds chapters/captions, transcribes into timestamped points,
+and drafts an exam mapped to those points. Students watch free or for a
+small fee; the platform takes a student service fee plus a share of creator
+revenue (calculator included, illustrative only). After the video, the exam
+finds the weak segment, shows a simple explanation plus the teacher's exact
+clip for that point, then retries — looping until every point is mastered.
+Works for any course: school subjects, programming, languages.
+
+Honest prototype scope: the uploaded file stays in the browser tab, no
+server upload, no live AI editing/transcription, and no payments yet. The
+sample lesson (Python loops), its transcript points and exam are labelled
+sample data. Production path: S3 + media processing for silence cutting,
+transcription for timestamped points, Bedrock for exam drafting with creator
+approval before publishing.

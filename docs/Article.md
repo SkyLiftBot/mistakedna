@@ -158,3 +158,32 @@ to anyone with a browser. That is why this is entered as #social-good.
 
 Every mistake has a pattern. Discover yours in about 60 seconds:
 https://main.d38w897agzfz9r.amplifyapp.com
+
+## Expansion: Creator Studio
+
+MistakeDNA grows from a diagnostic into the home base for creators: upload
+one video, AI editing removes silences, an exam is drafted from the lesson's
+timestamped points, and each wrong answer replays the exact clip for the
+weak point before a retry — until mastery. Free or small-fee lessons, with a
+transparent revenue split between creator and platform. Prototype today:
+local preview, sample lesson, labelled sample exam, no live AI or payments
+yet; production uses AWS media/transcription services with creator approval.
+
+## Update: Creator Studio
+
+MistakeDNA is expanding from a diagnostic into one home for every teacher.
+A creator uploads one video; the planned AI pipeline cuts silences and dead
+air, polishes audio/captions, transcribes the lesson into timestamped points,
+and drafts an exam mapped to those points for creator approval. Students watch
+free or for a small fee; the platform earns a student service fee plus a share
+of creator revenue. After the lesson, the exam identifies the weak point,
+explains it simply, replays the teacher's exact clip for that segment, then
+retries with a new question — looping until every point is mastered. It works
+for school subjects, programming, languages, and any course creator.
+
+Honest status: Creator Studio in the live app is a working prototype. The
+uploaded file stays in the browser tab; there is no server upload, no live AI
+editing/transcription, and no payment yet. The Python-loops lesson and exam are
+labelled sample data. Production path: S3 + media processing for silence
+cutting, transcription for timestamped points, and Amazon Bedrock for exam
+drafting with creator approval before publishing.

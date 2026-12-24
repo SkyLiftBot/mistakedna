@@ -81,7 +81,10 @@ function home() {
  <div class="note">5 questions &nbsp;·&nbsp; About 60 seconds &nbsp;·&nbsp; No sign-up</div></div>
  <div class="art">${canvas}${[0, 1, 2].map((k) => `<button title="Open sample exam" class="pin p${k}" onclick="demo(${k})">${dot(k)}${topics[k][0]} <b>×${[6, 3, 2][k]}</b></button>`).join("")}</div></div></section>
  <section id="how" class="section wrap"><div class="row"><h2>How it works</h2><button class="link" onclick="sheet()">Enter exam answers →</button></div>
- <div class="cards">${steps.map(([t, d, s], i) => `<div class="card"><span class="icon">${icon(s)}</span><strong>0${i + 1}</strong><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></section>`,
+ <div class="cards">${steps.map(([t, d, s], i) => `<div class="card"><span class="icon">${icon(s)}</span><strong>0${i + 1}</strong><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></section>
+ <section class="section wrap"><div class="row"><h2>One home for every teacher</h2><button class="link" onclick="studio()">Open Creator Studio →</button></div>
+ <p class="lead">A teacher records and uploads one video. MistakeDNA plans the edit, builds an exam from the lesson points, finds each student's weak segment, replays that exact clip, and loops until mastery. Programming, math, languages — any course.</p>
+ <div class="cards"><div class="card"><h3>Upload only</h3><p>Silences and dead air are marked for cutting, chapters and captions planned automatically.</p></div><div class="card"><h3>Exam from the video</h3><p>Questions map to timestamped lesson points, not a generic quiz.</p></div><div class="card"><h3>Fix the exact minute</h3><p>Wrong answer → simple explanation + the teacher's own clip for that point → retry until mastered.</p></div></div></section>`,
     [6, 3, 2, 1],
   );
 }

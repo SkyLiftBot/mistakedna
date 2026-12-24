@@ -761,3 +761,6 @@ h1 {
   background: #7042e2;
   border-radius: 50%;
 }
+.simplayer{background:#221c39;color:#fff;border-radius:16px;padding:26px;text-align:center}
+.simplayer .big{color:#fff}.simplayer p{color:#cfc8ee}
+video{background:#000}
