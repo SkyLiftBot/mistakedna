@@ -115,3 +115,13 @@ sample lesson (Python loops), its transcript points and exam are labelled
 sample data. Production path: S3 + media processing for silence cutting,
 transcription for timestamped points, Bedrock for exam drafting with creator
 approval before publishing.
+
+
+## v5 — Diagnostic Agent (Dec 25, 2026)
+
+**All teachers. One platform. Just give us the video.**
+
+- Live: https://main.d38w897agzfz9r.amplifyapp.com
+- Demo video (2:16): https://youtu.be/Fr0HjOVmkws
+
+The Diagnostic Agent reasons through a student's mistake pattern: it forms a hypothesis, picks a discriminating check, interprets the result, and targets practice. Honest scope: this is a deterministic reasoning loop in the prototype, not a live LLM. Teacher accounts are coming in production; the evaluation build is open with no sign-up.
