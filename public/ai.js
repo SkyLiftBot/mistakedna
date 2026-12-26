@@ -11,6 +11,7 @@ function aiLab() {
   stage(`<button class="link" onclick="studio()">← Creator Studio</button><div class="panel">
   <div class="kicker">AI Lab · Honest prototype</div><h2>AI tools that save teachers time and make students understand.</h2>
   <p>All 17 tools below work now on the <b>labelled sample lesson</b> or text you type, using transparent rules. No live AI model runs in this page yet — each card names the production service that would power it.</p>
+  ${uploadedURL ? `<div class="box"><b>Note:</b> you uploaded <b>${esc(uploadedName)}</b> — these prototype tools still run on the labelled sample lesson, not on your video, because live transcription is a production service. In production every tool below runs on your own transcript. <span dir="rtl" lang="ar">الأدوات التجريبية دي شغالة على الدرس النموذجي مش على فيديوك، لأن التفريغ الصوتي المباشر خدمة إنتاج؛ في النسخة الكاملة كل أداة هتشتغل على نص درسك.</span></div>` : ""}
   <div class="actions"><button class="primary" onclick="document.querySelector('#ai-student').scrollIntoView({behavior:'smooth'})">For students</button><button class="outline" onclick="document.querySelector('#ai-teacher').scrollIntoView({behavior:'smooth'})">For teachers</button></div>
   <h3 id="ai-student">For students — understand faster, waste nothing</h3>
   ${assistantCard()}${summaryCard()}${planCard()}${homeworkCard()}${photoCard()}${translateCard()}${nextCard()}${spacedCard()}${groupsCard()}${certCard()}

@@ -15,10 +15,31 @@ const sampleLesson = {
   ],
 };
 let studioRole = "student", uploadedURL = null, uploadedName = "", mastery = {}, examQueue = [], examPick = null, simTime = 0, simTimer = null;
-let editPlanItems = ["Cut 7 silences and dead air (saves ~48s)", "Loudness-normalise to -14 LUFS and denoise", "Captions in Arabic and English", "4 chapters with titles from the transcript", "Thumbnail and description drafted from the lesson points"];
+let uploadedMeta = { title: "My lesson", subject: "Other", price: 49 };
+const escHtml = (x) => String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function ownNoticeHTML(){
+  return `<div class="box"><b>Your video — chapters, questions &amp; captions come from YOUR lesson.</b>
+  <p>In production, MistakeDNA transcribes <b>${escHtml(uploadedName)}</b> and generates its chapters, exam questions and captions from what you actually teach. This prototype has no live transcription yet, so nothing sample-made is shown over your video. The labelled sample lesson appears only when no file is uploaded.</p>
+  <p dir="rtl" lang="ar"><b>فيديوك أنت — الفصول والأسئلة والترجمة هتيجي من درسك.</b> في النسخة الكاملة المنصة هتفرّغ فيديوك صوتيًا وتولّد الفصول وأسئلة الامتحان والترجمة من شرحك الحقيقي. النسخة التجريبية دي مفيهاش تفريغ صوتي مباشر لسه، فمش بنعرض أي محتوى نموذجي فوق فيديوك. الدرس النموذجي بيظهر بس لما مفيش ملف مرفوع.</p></div>`;
+}
+function captureMeta(){
+  const t=document.querySelector("#uptitle"), c=document.querySelector("#upcat"), pr=document.querySelector("#upprice");
+  if(t) uploadedMeta.title=t.value.trim()||"My lesson";
+  if(c) uploadedMeta.subject=c.value;
+  if(pr) uploadedMeta.price=Math.max(0,+pr.value||0);
+}
+function useSampleLesson(){
+  if(uploadedURL) URL.revokeObjectURL(uploadedURL);
+  uploadedURL=null; uploadedName="";
+  editPlanItems=sampleEditPlan.slice();
+  setRole("student");
+}
+const sampleEditPlan = ["Cut 7 silences and dead air (saves ~48s)", "Loudness-normalise to -14 LUFS and denoise", "Captions in Arabic and English", "4 chapters with titles from the transcript", "Thumbnail and description drafted from the lesson points"];
+const ownEditPlan = ["Detect silences & dead air in your video → cut list for your approval", "Loudness-normalise and denoise your recording", "Captions in Arabic and English from your transcript (production)", "Chapters with titles from your transcript (production)", "Thumbnail and description drafted from your lesson points (production)"];
+let editPlanItems = sampleEditPlan.slice();
 let editorChat = [];
 let examDraft = null;
-function ensureExamDraft(){ if(!examDraft) examDraft = sampleLesson.segments.map((x,i)=>({q:x.q, point:x.name, t:x.t})); return examDraft; }
+function ensureExamDraft(){ if(!examDraft) examDraft = sampleLesson.segments.map((x,i)=>({q:x.q, point:x.name, t:x.t, sample:true})); return examDraft; }
 const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 function studio() {
   round = null;
@@ -43,8 +64,8 @@ function teacherHTML() {
   <div class="gstep"><b>3</b><div><strong>AI builds the exam from your video</strong><p>Questions appear from your lesson points. Edit, remove, add — or ask the AI for more questions your way.</p></div></div>
   <div class="gstep"><b>4</b><div><strong>Publish free or paid — you pay 0 upfront</strong><p>We take a percentage only when a student buys your paid course or lecture.</p></div></div></div>
   <div class="box"><b>Step 1 · Your video</b>
-  <p><input id="uptitle" placeholder="Lesson title" value="My lesson" aria-label="Lesson title"> <select id="upcat" aria-label="Category"><option>Programming</option><option>Math</option><option>Languages</option><option>Science</option><option>Other</option></select> <input id="upprice" type="number" value="49" min="0" style="width:90px" aria-label="Price"> EGP / student (0 = free)</p>
-  <p><input type="file" id="upfile" accept="video/*" onchange="onUpload(this)"></p><div id="upprev"></div><div id="pipeline"></div>
+  <p><input id="uptitle" placeholder="Lesson title" value="${escHtml(uploadedMeta.title)}" oninput="captureMeta()" aria-label="Lesson title"> <select id="upcat" onchange="captureMeta()" aria-label="Category">${["Programming","Math","Accounting","Languages","Science","Other"].map(c=>`<option${c===uploadedMeta.subject?" selected":""}>${c}</option>`).join("")}</select> <input id="upprice" type="number" value="${uploadedMeta.price}" min="0" style="width:90px" oninput="captureMeta()" aria-label="Price"> EGP / student (0 = free)</p>
+  <p><input type="file" id="upfile" accept="video/*" onchange="onUpload(this)"></p><div id="upprev">${uploadedURL?`<p><b>${escHtml(uploadedName)}</b> · preview stays on your device</p><video id="upvideo" src="${uploadedURL}" controls style="width:100%;border-radius:14px"></video>`:""}</div><div id="pipeline">${uploadedURL?ownNoticeHTML():""}</div>
   <small>Prototype: your file never leaves this tab and no AI processing runs yet — the plan below shows what production does.</small></div>
   <div class="box"><b>Step 2 · Ask the AI editor</b>
   <p>Your smart editing agent. Tell it what to change — try a button or type your own request:</p>
@@ -52,12 +73,12 @@ function teacherHTML() {
    <button class="outline" onclick="askEditor('Remove the intro segment')">Remove the intro</button>
    <button class="outline" onclick="askEditor('Make captions bigger and simpler')">Bigger captions</button>
    <button class="outline" onclick="askEditor('Cut more silence, make it faster')">Cut more silence</button>
-   <button class="outline" onclick="askEditor('Add a zoom on the code at 2:48')">Zoom on the code</button></div>
+   <button class="outline" onclick="askEditor('Add a zoom on the board at the key moment')">Zoom on the board</button></div>
   <p><input id="editorask" style="width:70%" placeholder="e.g. remove the part at 1:20, add Arabic captions" aria-label="Ask the AI editor"> <button class="primary" onclick="askEditor(document.querySelector('#editorask').value)">Ask AI editor</button></p>
   <div id="editorchat">${editorChat.map(m=>`<div class="log">${m}</div>`).join("")}</div>
   <p><b>Current edit plan</b> (changes live with your requests):</p><div id="editplan"></div></div>
-  <div class="box"><b>Step 3 · Your exam, built from the video</b>
-  <p>These questions came from the lesson points. Edit any question, remove it, add your own, or ask the AI for more.</p>
+  <div class="box" id="step3box"><b>Step 3 · Your exam, built from the video</b>
+  <div id="step3intro"></div>
   <div id="examdraft"></div>
   <p><input id="newq" style="width:70%" placeholder="Write your own question…" aria-label="New question"> <button class="outline" onclick="addQuestion()">Add question</button>
   <button class="primary" onclick="aiMoreQuestions()">Ask AI: more questions</button></p></div>
@@ -96,7 +117,12 @@ function askEditor(req){
 function renderExamDraft(){
   const el=document.querySelector("#examdraft"); if(!el) return;
   ensureExamDraft();
-  el.innerHTML = examDraft.map((x,i)=>`<div class="log"><small>${x.point} · ${fmt(x.t)}</small><br><input value="${x.q.replace(/"/g,"&quot;")}" style="width:78%" aria-label="Question ${i+1}" onchange="examDraft[${i}].q=this.value"> <button class="link" onclick="removeQuestion(${i})">remove</button></div>`).join("") || "<p>No questions yet — add one or ask the AI.</p>";
+  const intro=document.querySelector("#step3intro");
+  if(intro) intro.innerHTML = uploadedURL
+    ? ownNoticeHTML() + "<p>You can still add your own questions below; AI-drafted questions from your transcript arrive in production.</p>"
+    : "<p>These sample questions came from the sample lesson points. Edit any question, remove it, add your own, or ask the AI for more. Upload your own video in step 1 and this sample exam is replaced — your exam will be built from your transcript in production.</p>";
+  const visible = examDraft.map((x,i)=>({x,i})).filter(({x})=>!uploadedURL || !x.sample);
+  el.innerHTML = visible.map(({x,i})=>`<div class="log"><small>${escHtml(x.point)}${x.sample?" · "+fmt(x.t):""}</small><br><input value="${escHtml(x.q)}" style="width:78%" aria-label="Question ${i+1}" onchange="examDraft[${i}].q=this.value"> <button class="link" onclick="removeQuestion(${i})">remove</button></div>`).join("") || (uploadedURL ? "<p>No questions yet — add your own below.</p>" : "<p>No questions yet — add one or ask the AI.</p>");
 }
 function removeQuestion(i){ examDraft.splice(i,1); renderExamDraft(); }
 function addQuestion(){
@@ -105,7 +131,9 @@ function addQuestion(){
 }
 let aiQCount=0;
 function aiMoreQuestions(){
-  ensureExamDraft(); aiQCount++;
+  ensureExamDraft();
+  if(uploadedURL){ const el=document.querySelector("#examdraft"); if(el) el.insertAdjacentHTML("beforebegin",`<div class="box"><b>AI questions need your transcript.</b> In production they are drafted from your video; this prototype will not paste sample questions onto your lesson. Add your own questions below for now.</div>`); return; }
+  aiQCount++;
   const variants=[
     {q:"Harder: explain why each wrong option fails, in your own words.", point:"AI variant · depth", t:74},
     {q:"Apply it: write a 3-line loop that prints the total of 1 to 10.", point:"AI variant · apply", t:168},
@@ -124,8 +152,9 @@ function calcRevenue() {
 function onUpload(input) {
   const f = input.files[0]; if (!f) return;
   if (uploadedURL) URL.revokeObjectURL(uploadedURL);
-  uploadedURL = URL.createObjectURL(f); uploadedName = f.name;
-  document.querySelector("#upprev").innerHTML = `<p><b>${f.name}</b> · ${(f.size / 1048576).toFixed(1)} MB · preview stays on your device</p><video id="upvideo" src="${uploadedURL}" controls style="width:100%;border-radius:14px"></video>`;
+  uploadedURL = URL.createObjectURL(f); uploadedName = f.name; captureMeta();
+  editPlanItems = ownEditPlan.slice(); renderEditPlan(); renderExamDraft();
+  document.querySelector("#upprev").innerHTML = `<p><b>${escHtml(f.name)}</b> · ${(f.size / 1048576).toFixed(1)} MB · preview stays on your device</p><video id="upvideo" src="${uploadedURL}" controls style="width:100%;border-radius:14px"></video>` + ownNoticeHTML();
   const steps = ["Detect silences & dead air → cut list", "Trim, loudness-normalise, captions", "Transcribe & split into timestamped points", "Draft exam mapped to each point", "Creator reviews → publish free or paid"];
   document.querySelector("#pipeline").innerHTML = steps.map((s, i) => `<div class="log" id="pipe${i}">○ ${s}</div>`).join("") + `<button class="primary" onclick="runPipeline()">Preview processing plan</button>`;
 }
@@ -142,14 +171,23 @@ function studentHTML() {
   <div class="gstep"><b>3</b><div><strong>Take the exam from the video</strong><p>Questions come from the exact points the teacher explained.</p></div></div>
   <div class="gstep"><b>4</b><div><strong>Every mistake fixed in detail</strong><p>Simple explanation + the teacher's exact clip + points connected together, then a retry.</p></div></div>
   <div class="gstep"><b>5</b><div><strong>Retest until mastered</strong><p>You finish only when you truly digest every point — your money never goes to waste.</p></div></div></div>
-  <div class="box"><b>Your lectures</b>
+  ${uploadedURL ? `<div class="box"><b>Your lectures</b>
+  <div class="log">▶ <b>${escHtml(uploadedMeta.title)}</b> · ${escHtml(uploadedMeta.subject)} · ${uploadedMeta.price ? uploadedMeta.price + " EGP" : "Free"} · <span class="aud">Your uploaded lesson</span></div>
+  <div class="log">🔒 More courses appear here after a teacher publishes (prototype).</div></div>
+  <div class="box"><b>${escHtml(uploadedMeta.title)}</b><p>${escHtml(uploadedMeta.subject)} · ${uploadedMeta.price ? uploadedMeta.price + " EGP" : "Free"} · Your file: ${escHtml(uploadedName)}</p>
+  <video id="lessonvideo" src="${uploadedURL}" controls style="width:100%;border-radius:14px"></video>
+  ${ownNoticeHTML()}
+  <div class="actions"><button class="primary" disabled>Exam from your video — generated in production</button>
+  <button class="outline" onclick="useSampleLesson()">Try the labelled sample lesson instead →</button></div>
+  <p><small>In production your assistant checks each point of this lesson, explains mistakes simply, replays your teacher's exact clip, and retries you until mastered.</small></p></div>`
+  : `<div class="box"><b>Your lectures</b>
   <div class="log">▶ <b>${sampleLesson.title}</b> · ${sampleLesson.creator} · ${sampleLesson.price} EGP or free preview · <span class="aud">Sample lesson</span></div>
   <div class="log">🔒 More courses appear here after a teacher publishes (prototype).</div></div>
   <div class="box"><b>${sampleLesson.title}</b><p>${sampleLesson.creator} · Sample lesson with sample transcript · ${sampleLesson.price} EGP or free preview</p>
-  ${uploadedURL ? `<video id="lessonvideo" src="${uploadedURL}" controls style="width:100%;border-radius:14px"></video><p><small>Your uploaded file (${uploadedName}) — chapter buttons seek it.</small></p>` : `<div class="simplayer"><div class="big" id="simclock">${fmt(simTime)} / ${fmt(360)}</div><p id="simpoint">Sample player — chapter buttons jump the timeline. Upload a video as a teacher to seek a real file.</p><div class="track"><div id="simbar" style="width:${simTime / 3.6}%"></div></div></div>`}
+  <div class="simplayer"><div class="big" id="simclock">${fmt(simTime)} / ${fmt(360)}</div><p id="simpoint">Sample player — chapter buttons jump the timeline. Upload a video as a teacher to preview your own file.</p><div class="track"><div id="simbar" style="width:${simTime / 3.6}%"></div></div></div>
   <div>${sampleLesson.segments.map((s, i) => `<button class="line" onclick="seekSegment(${i})"><span>${fmt(s.t)}</span> ${s.name} <b>${mastery[i] ? "✓ Mastered" : s.point}</b></button>`).join("")}</div>
   <div class="actions"><button class="primary" onclick="startExam()">Finish lesson → take the exam</button></div>
-  <p><small>Miss a point and your assistant explains it simply, replays the teacher's exact clip, connects it to the other points, and retries you — until mastered.</small></p></div>`;
+  <p><small>Miss a point and your assistant explains it simply, replays the teacher's exact clip, connects it to the other points, and retries you — until mastered.</small></p></div>`}`;
 }
 function seekSegment(i) {
   const s = sampleLesson.segments[i], v = document.querySelector("#lessonvideo") || document.querySelector("#upvideo");
@@ -162,6 +200,7 @@ function seekSegment(i) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function startExam() {
+  if (uploadedURL) { setRole("student"); return; }
   examQueue = sampleLesson.segments.map((s, i) => ({ i, retry: false })).filter((x) => !mastery[x.i]);
   if (!examQueue.length) return examDone();
   askExam();
@@ -197,9 +236,8 @@ function answerExam() {
 }
 function reviewClip(i) {
   const s = sampleLesson.segments[i];
-  document.querySelector("#clipbox").innerHTML = uploadedURL
-    ? `<video id="clipvideo" src="${uploadedURL}" controls style="width:100%;border-radius:14px;margin-top:10px"></video>`
-    : `<p style="margin-top:10px">▶ Sample clip ${fmt(s.t)}–${fmt(s.end)} · “${s.point}”</p><div class="track"><div style="width:${100 * s.t / 360}%"></div></div>`;
+  document.querySelector("#clipbox").innerHTML =
+    `<p style="margin-top:10px">▶ Sample clip ${fmt(s.t)}–${fmt(s.end)} · “${s.point}”</p><div class="track"><div style="width:${100 * s.t / 360}%"></div></div>`;
   const v = document.querySelector("#clipvideo");
   if (v) { v.currentTime = Math.min(s.t, (v.duration || s.t + 1) - 0.1); v.play().catch(() => {}); }
 }
