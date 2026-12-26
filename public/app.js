@@ -74,17 +74,70 @@ function home() {
   round = null;
   state = {};
   show(
-    `<section class="hero"><div class="wrap"><div><span class="tag">Math diagnostic</span>
- <h1>Every mistake<br>has a <em>pattern.</em></h1>
- <p class="lead">What if 12 wrong answers were one mistake repeated 12 times? You don't need to study harder. You need to know why you're wrong. Check the pattern with paired questions, then practice the skill you missed.</p>
- <div class="actions"><button class="primary" onclick="begin()">Start challenge <i>→</i></button><button class="outline" onclick="demo()">${icon('<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/>')} Try demo</button></div>
- <div class="note">5 questions &nbsp;·&nbsp; About 60 seconds &nbsp;·&nbsp; No sign-up</div></div>
+    `<section class="hero"><div class="wrap"><div><span class="tag">For teachers &amp; students</span>
+ <h1>All teachers.<br>One platform. <em>Just give us the video.</em></h1>
+ <p class="lead">No video editor to hire. No homework assistant. No chatbot to answer students. No programmer to build your own website. MistakeDNA is all of that in one platform — you give the video, and each student gets an assistant that walks with him until he truly understands.</p>
+ <div class="note">No sign-up to look around &nbsp;·&nbsp; Any subject: math, programming, languages, science</div></div>
  <div class="art">${canvas}${[0, 1, 2].map((k) => `<button title="Open sample exam" class="pin p${k}" onclick="demo(${k})">${dot(k)}${topics[k][0]} <b>×${[6, 3, 2][k]}</b></button>`).join("")}</div></div></section>
- <section id="how" class="section wrap"><div class="row"><h2>How it works</h2><button class="link" onclick="sheet()">Enter exam answers →</button></div>
+ <section class="section wrap" id="paths"><h2>Start here — who are you? Everything flows in front of you.</h2><p class="lead">You always know where you are and what the next step is. Pick your path:</p>
+ <div class="paths">
+  <div class="path-card teacher"><span class="who">I'm a Teacher</span>
+   <h3>Give us the video. We do the rest.</h3>
+   <p class="promise">Instead of hiring a video editor, a homework assistant, and someone to answer students — and instead of paying a programmer to build your own platform — just give us the video. We replace all of them and save you those costs.</p>
+   <ol class="steps3">
+    <li><b>Upload your video only.</b> AI cuts the silence, adds captions and chapters.</li>
+    <li><b>AI builds the exam from your video.</b> Edit, remove, or add questions — or ask the AI for more, your way.</li>
+    <li><b>Publish free or paid.</b> Your AI assistant answers students, sends each one the exact clip for their weak point, and reviews their homework.</li>
+   </ol>
+   <p class="price-line"><b>You pay 0 upfront.</b> We only earn a percentage when a student pays for your course.</p>
+   <button class="primary" onclick="studioRole='teacher';studio()">Start as a teacher →</button>
+   <p class="acct"><b>Teacher account (production):</b> your courses, lectures, earnings, and students in one dashboard. <button class="link" disabled title="Accounts arrive with the production backend">Sign in — coming in production</button></p></div>
+  <div class="path-card student"><span class="who">I'm a Student</span>
+   <h3>An assistant that walks with you until you truly understand.</h3>
+   <p class="promise">Your money never goes to waste: every mistake is reviewed in detail, with the teacher's exact clip, until you master the point.</p>
+   <ol class="steps3">
+    <li><b>Open your lectures.</b> Your courses and lessons are listed in one place.</li>
+    <li><b>Watch, then take the exam</b> built from that exact video.</li>
+    <li><b>Fix each weak point.</b> The assistant explains simply, replays the teacher's clip, connects the points together, and retests you until mastered.</li>
+   </ol>
+   <p class="price-line"><b>You only pay for paid courses.</b> Free lectures stay free.</p>
+   <button class="primary" onclick="studioRole='student';studio()">Start as a student →</button>
+   <p class="acct"><b>Student account (production):</b> your progress, homework, purchased courses, and assistant continuity across devices. <button class="link" disabled title="Accounts arrive with the production backend">Sign in — coming in production</button></p></div>
+ </div></section>
+ <section id="how" class="section wrap"><div class="row"><h2>Try the mistake diagnostic</h2><button class="link" onclick="sheet()">Enter exam answers →</button></div>
+ <p class="lead">What if 12 wrong answers were one mistake repeated 12 times? Our diagnostic agent finds the pattern in about 60 seconds.</p>
+ <div class="actions"><button class="primary" onclick="agentIntro()">Run Diagnostic Agent <i>→</i></button><button class="outline" onclick="begin()">Start challenge</button><button class="outline" onclick="demo()">Try demo</button></div>
  <div class="cards">${steps.map(([t, d, s], i) => `<div class="card"><span class="icon">${icon(s)}</span><strong>0${i + 1}</strong><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></section>
- <section class="section wrap"><div class="row"><h2>One home for every teacher</h2><button class="link" onclick="studio()">Open Creator Studio →</button></div>
- <p class="lead">A teacher records and uploads one video. MistakeDNA plans the edit, builds an exam from the lesson points, finds each student's weak segment, replays that exact clip, and loops until mastery. Programming, math, languages — any course.</p>
- <div class="cards"><div class="card"><h3>Upload only</h3><p>Silences and dead air are marked for cutting, chapters and captions planned automatically.</p></div><div class="card"><h3>Exam from the video</h3><p>Questions map to timestamped lesson points, not a generic quiz.</p></div><div class="card"><h3>Fix the exact minute</h3><p>Wrong answer → simple explanation + the teacher's own clip for that point → retry until mastered.</p></div></div></section>`,
+ <section class="section wrap"><div class="row"><h2>AI tools working for you</h2><button class="link" onclick="aiLab()">Open all 17 AI tools →</button></div>
+ <div class="cards">
+  <div class="card"><span class="aud">For teachers</span><h3>AI editor</h3><p>Silence cuts, captions, chapters, thumbnail — no montage editor to pay. Something wrong in the edit? Talk to the AI editor and it fixes the plan.</p></div>
+  <div class="card"><span class="aud">For teachers</span><h3>Exam builder</h3><p>Questions from your own video points. Edit, remove, add — or ask the AI for harder, easier, or more questions.</p></div>
+  <div class="card"><span class="aud">For students</span><h3>Personal assistant</h3><p>Answers questions, reviews homework step by step, and brings the exact teacher clip for every weak point.</p></div>
+  <div class="card"><span class="aud">For students</span><h3>Mistake review</h3><p>Every wrong answer explained in detail, points connected together, retest until mastered — proof your money worked.</p></div>
+  <div class="card"><span class="aud">For teachers</span><h3>Class analytics</h3><p>See which minute students fail most, so you re-record only that part.</p></div>
+  <div class="card"><span class="aud">For students</span><h3>Study plan &amp; flashcards</h3><p>A personal plan from your weak points, summaries, flashcards, and spaced repetition.</p></div>
+ </div></section>
+ <section class="section wrap" id="agent-showcase"><div class="row"><h2>Meet the Diagnostic Agent — built only for this platform</h2><button class="link" onclick="agentIntro()">Run the agent →</button></div>
+ <p class="lead">Not a generic chatbot bolted on. A dedicated agent that works on every student's answers, live, and explains every decision it makes.</p>
+ <div class="cards">
+  <div class="card"><h3>👁 Observes every answer</h3><p>Each wrong option is traced to the exact calculation step it matches — evidence, not just counts.</p></div>
+  <div class="card"><h3>🧠 4 live hypotheses</h3><p>Four skill hypotheses with confidence scores that move with every answer.</p></div>
+  <div class="card"><h3>🎯 Plans its next question</h3><p>Chosen from its own uncertainty. Different students take different paths: unit-weak and sign-weak students measurably diverge in our tests.</p></div>
+  <div class="card"><h3>🔬 Tests its own theory</h3><p>Simplified control questions remove the suspected step to isolate the real cause.</p></div>
+  <div class="card"><h3>📏 Evidence threshold</h3><p>Practice is assigned only past ≥78% confidence with traced mistakes and a solved control — otherwise it says “mixed evidence”, never a forced diagnosis.</p></div>
+  <div class="card"><h3>✅ Bounded &amp; tested</h3><p>Every session ends in ≤16 steps, every decision explained on screen, unit-tested with simulated students and 4,000 generated items.</p></div>
+ </div>
+ <p class="disclosure"><b>Honest framing:</b> a deterministic reasoning loop running in your browser — no live language model. <b>Your data stays yours:</b> no sign-up, answers stay in this browser tab, no analytics and no backend collecting student data today. Accounts and encrypted storage are production roadmap, not claimed today.</p></section>
+ <section class="section wrap" id="pricing"><h2>Simple, honest pricing</h2>
+ <div class="paths">
+  <div class="path-card"><span class="who">Teachers</span><h3>0 upfront. Percentage only when you earn.</h3>
+   <p>We take nothing from the teacher to start. The platform earns a percentage only when a student buys a paid course or lecture. Example: a 49 EGP lesson bought by 200 students — you keep about 7,840 EGP, the platform about 2,450 EGP including the student service fee. Try the calculator in Creator Studio.</p>
+   <button class="outline" onclick="studioRole='teacher';studio()">See the revenue calculator →</button></div>
+  <div class="path-card"><span class="who">Students</span><h3>Pay only for paid courses.</h3>
+   <p>Free lectures are free. When you pay for a course, you get the edited lesson, the exam from the video, and an assistant that stays with you until you master every point — so your money is never thrown on the ground.</p>
+   <button class="outline" onclick="studioRole='student';studio()">See your lectures →</button></div>
+ </div>
+ <p class="disclosure"><b>Prototype honesty:</b> this live demo is a working prototype. Uploaded files stay in your browser tab, no live AI editing, transcription, or payment runs yet, and sample lessons/students are labelled samples. Accounts are a definite part of the platform and the next production step with the backend — this evaluation build is intentionally open with no sign-up so judges, teachers, and students can try everything immediately. Production connects AWS media, transcription, and AI services behind the same steps.</p></section>`,
     [6, 3, 2, 1],
   );
 }
